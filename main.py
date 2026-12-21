@@ -15,6 +15,8 @@ LINE = (
 
 
 def main():
+    # Gate re-check at runtime: one line, 1..200 characters, no padding.
+    assert LINE == LINE.strip() and "\n" not in LINE
     assert 1 <= len(LINE) <= 200, len(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
